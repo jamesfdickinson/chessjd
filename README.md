@@ -42,13 +42,15 @@ payments and organizer tools live in the app at `https://app.chessjd.com`.
 & "C:\Program Files\IIS Express\iisexpress.exe" /path:"$PWD\www" /port:8099
 ```
 
-Then open http://localhost:8099/ and http://localhost:8099/8541 (sample tournament).
+The site shows live tournaments (`USE_MOCK_DATA: false`). The back end only accepts browser
+calls from `https://chessjd.com`, so on localhost the lists show "could not be loaded". To
+work on the pages locally, set `USE_MOCK_DATA: true` for the session (do not commit it), then
+open http://localhost:8099/ and http://localhost:8099/8541 (sample tournament).
 Sample tournaments: `8541`-`8544` (upcoming), `8400` (finished), `8600` (private,
 open with `/8600?code=knight`).
 
 ## Before going live
 
-- Back end: allow `https://chessjd.com` in the CORS policy, then set `USE_MOCK_DATA: false`.
 - Back end: add public read-only endpoints that return only safe fields (see `config.js`),
   and switch the two addresses in `config.js` to them.
 - GA4 measurement ID in `config.js`.

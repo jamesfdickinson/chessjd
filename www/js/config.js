@@ -1,12 +1,13 @@
 /* Chess JD site settings. Change these values here only. */
 window.CHESSJD_CONFIG = {
-  // true = show the sample tournaments in js/data.js instead of calling the back end.
-  // Keep true until the back end CORS policy allows https://chessjd.com
-  // (browsers block the calls below until then). Then set to false.
-  USE_MOCK_DATA: true,
+  // false = live tournaments from the back end (the same one app.chessjd.com uses).
+  // true = the sample tournaments in js/data.js, for working on the site offline.
+  // The back end CORS policy allows https://chessjd.com only, so the live calls
+  // fail from www.chessjd.com, localhost and preview addresses.
+  USE_MOCK_DATA: false,
 
   // Back end calls. {id} is replaced with the tournament number.
-  // These are the existing app endpoints. They return every tournament field,
+  // These are the app's own endpoints. They return every tournament field,
   // including private ones (owner email, access codes, banned/muted users).
   // This site reads only safe fields, but the data still reaches the browser.
   // TODO back end: add public endpoints that return only safe fields, e.g.
