@@ -1,0 +1,34 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><link rel="stylesheet" href="b-common.css">
+<style>
+  .lockup { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -58%);
+            display: flex; align-items: center; gap: 44px; }
+  .medal { width: 250px; filter: drop-shadow(0 18px 30px rgba(0,0,0,.30)); }
+  .text { text-align: left; }
+  .word { font-size: 92px; white-space: nowrap; }
+  .sub { font-size: 28px; margin-top: 8px; }
+</style></head>
+<body>
+  <div class="stage"></div>
+  <div class="lockup">
+    <svg class="medal" viewBox="0 0 200 260">
+      <!-- ribbon -->
+      <path d="M62 0h34l22 96H84z" fill="#ffffff"/>
+      <path d="M104 0h34l-22 96H82z" fill="#dce8ff"/>
+      <path d="M96 0h8l14 96h-8z" fill="#3171e0" opacity=".5"/>
+      <!-- medal -->
+      <circle cx="100" cy="168" r="84" fill="#e8a700"/>
+      <circle cx="100" cy="168" r="74" fill="#ffc533"/>
+      <circle cx="100" cy="168" r="60" fill="#fff"/>
+      <g transform="translate(100 169) scale(2.5) translate(-16 -16.5)" fill="#3880ff">
+        <path d="M7.5,5.5h3.4v2.2h3.3V5.5h3.6v2.2h3.3V5.5h3.4v6.2H7.5z"/>
+        <path d="M9.6,11.2h12.8l-1.6,2.4l1.9,10.6H9.3l1.9-10.6z"/>
+        <rect x="7" y="24.2" width="18" height="3.6" rx="0.8"/>
+      </g>
+    </svg>
+    <div class="text">
+      <div class="word">Chess JD</div>
+      <div class="sub">TOURNAMENTS</div>
+    </div>
+  </div>
+</body></html>

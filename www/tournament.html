@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess Tournament | Chess JD</title>
+<meta name="description" content="Chess tournament details and registration on Chess JD.">
+<meta name="theme-color" content="#3880ff">
+<link rel="icon" href="/images/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/images/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/images/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="application-name" content="Chess JD">
+<meta name="apple-mobile-web-app-title" content="Chess JD">
+<link rel="stylesheet" href="/css/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chess JD">
+<meta property="og:title" content="Chess Tournament | Chess JD">
+<meta property="og:description" content="Chess tournament details and registration on Chess JD.">
+<meta property="og:image" content="https://chessjd.com/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Chess JD Tournaments logo: a gold rook on blue, over a chessboard">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chess Tournament | Chess JD">
+<meta name="twitter:description" content="Chess tournament details and registration on Chess JD.">
+<meta name="twitter:image" content="https://chessjd.com/images/share.jpg">
+<script src="/js/config.js" defer></script>
+<script src="/js/site.js" defer></script>
+<script src="/js/data.js" defer></script>
+<script src="/js/tournament.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- site-header: same on every page. Change all copies together (search for "site-header"). -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><img src="/images/logo.svg" alt="" width="32" height="32">Chess JD</a>
+    <nav class="site-nav" aria-label="Account">
+      <a class="sign-in" href="https://app.chessjd.com/">Sign in</a>
+    </nav>
+  </div>
+</header>
+<!-- /site-header -->
+<main id="main">
+  <div class="wrap">
+    <div id="t-loading" class="state-box" role="status">
+      <p><span class="spinner" aria-hidden="true"></span>Loading tournament&hellip;</p>
+      <noscript><p>Turn on JavaScript to see this tournament, or <a href="https://app.chessjd.com/">open the Chess JD app</a>.</p></noscript>
+    </div>
+
+    <div id="t-notfound" class="state-box" hidden>
+      <h1>Tournament not found</h1>
+      <p>We couldn't find that tournament. The link may be wrong, or the tournament may have been removed.</p>
+      <p><a class="button" href="/tournaments/">Browse tournaments</a></p>
+    </div>
+
+    <div id="t-error" class="state-box" hidden>
+      <h1>Couldn't load this tournament</h1>
+      <p>Check your connection and try again.</p>
+      <p><button type="button" id="t-retry" class="button">Try again</button></p>
+    </div>
+
+    <article id="t-details" hidden>
+      <h1 id="t-name"></h1>
+      <p id="t-banner" class="status-banner" hidden></p>
+      <dl class="details">
+        <div id="t-when"><dt>When</dt><dd></dd></div>
+        <div id="t-where"><dt>Where</dt><dd></dd></div>
+        <div id="t-fee"><dt>Entry fee</dt><dd></dd></div>
+        <div id="t-organizer"><dt>Organizer</dt><dd></dd></div>
+        <div id="t-format"><dt>Format</dt><dd></dd></div>
+      </dl>
+      <p id="t-about" class="about" hidden></p>
+      <div class="actions">
+        <a id="t-register" class="button" href="https://app.chessjd.com/">Register</a>
+        <a class="button" href="/tournaments/">All tournaments</a>
+      </div>
+    </article>
+  </div>
+</main>
+<!-- site-footer: same on every page. Change all copies together (search for "site-footer"). -->
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="/help/">Help</a></li>
+      <li><a href="/contact/">Contact</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+      <li><a href="/terms/">Terms</a></li>
+      <li><a href="/refunds/">Refunds</a></li>
+    </ul>
+    <p>Chess JD, by JD Software LLC</p>
+  </div>
+</footer>
+<!-- /site-footer -->
+</body>
+</html>

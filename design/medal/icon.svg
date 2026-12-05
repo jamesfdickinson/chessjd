@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Chess JD icon: the hero's gold medal and ribbon, with a blue rook, on the header blue. -->
+  <defs><clipPath id="tile"><rect width="64" height="64" rx="14"/></clipPath></defs>
+  <rect width="64" height="64" rx="14" fill="#3880ff"/>
+  <g clip-path="url(#tile)">
+    <g transform="translate(32 39) scale(0.25) translate(-100 -168)">
+      <path d="M62 0h34l22 96H84z" fill="#ffffff"/>
+      <path d="M104 0h34l-22 96H82z" fill="#dce8ff"/>
+      <path d="M96 0h8l14 96h-8z" fill="#3171e0" opacity=".5"/>
+      <circle cx="100" cy="168" r="84" fill="#e8a700"/>
+      <circle cx="100" cy="168" r="74" fill="#ffc533"/>
+      <circle cx="100" cy="168" r="60" fill="#ffffff"/>
+      <g transform="translate(100 169) scale(2.5) translate(-16 -16.5)" fill="#3880ff">
+        <path d="M7.5,5.5h3.4v2.2h3.3V5.5h3.6v2.2h3.3V5.5h3.4v6.2H7.5z"/>
+        <path d="M9.6,11.2h12.8l-1.6,2.4l1.9,10.6H9.3l1.9-10.6z"/>
+        <rect x="7" y="24.2" width="18" height="3.6" rx="0.8"/>
+      </g>
+    </g>
+  </g>
+</svg>

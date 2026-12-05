@@ -1,0 +1,9 @@
+/* Shared parts for the logo (B) variations. */
+.stage { position: absolute; left: 50%; bottom: -260px; width: 1400px; height: 700px;
+         transform: translateX(-50%) perspective(900px) rotateX(58deg); transform-origin: 50% 0;
+         background: repeating-conic-gradient(rgba(255,255,255,.22) 0 25%, rgba(255,255,255,.04) 0 50%) 0 0 / 175px 175px;
+         -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 35%); }
+.icon { display: block; filter: drop-shadow(0 22px 34px rgba(0,0,0,.30)); }
+.word { color: #fff; font-size: 76px; font-weight: 500; letter-spacing: .01em; text-shadow: 0 4px 16px rgba(0,0,0,.18); line-height: 1.1; }
+.sub { color: #fff; font-size: 24px; font-weight: 500; letter-spacing: .32em; opacity: .92; }
+.center { position: absolute; left: 50%; transform: translateX(-50%); text-align: center; }

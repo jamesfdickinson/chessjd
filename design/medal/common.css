@@ -1,0 +1,15 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100vw; height: 100vh; overflow: hidden; }
+body {
+  position: relative;
+  font-family: Roboto, "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #4a93ff 0%, #3880ff 45%, #2f68d6 100%);
+}
+.board-bg {
+  position: absolute; inset: 0;
+  background: repeating-conic-gradient(rgba(255,255,255,.10) 0 25%, transparent 0 50%) 0 0 / 120px 120px;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.35) 55%, transparent 100%);
+}
+.glyph { font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", serif; line-height: 1; }
+.gold { fill: #ffc533; }
+.gold-dark { fill: #e8a700; }
