@@ -214,6 +214,15 @@ main {
   padding: 12px 20px;
 }
 
+/* Intro text in a card under the page title, above a list (tournaments page). */
+.intro-card {
+  margin-bottom: 16px;
+}
+
+.intro-card p {
+  margin: 4px 0;
+}
+
 .points {
   list-style: none;
   margin: 0;

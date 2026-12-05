@@ -14,7 +14,7 @@ payments and organizer tools live in the app at `https://app.chessjd.com`.
 | `/help/` | `www/help/index.html` (joining a tournament, for players and parents) |
 | `/pricing/`, `/terms/`, `/privacy/`, `/refunds/`, `/contact/` | placeholders, marked TODO |
 | `/t/8541` | `www/tournament.html` (the `/t/*` route in `staticwebapp.config.json`, address stays `/t/8541`) |
-| `/t/8541/anything` | `tournament.js` sends the browser to `https://app.chessjd.com/8541/anything` |
+| `/t/8541/anything` | `js/pages/tournament.js` sends the browser to `https://app.chessjd.com/8541/anything` |
 | anything else | `www/404.html` with status 404 |
 
 The site is hosted on Azure Static Web Apps, which reads `www/staticwebapp.config.json` and
@@ -29,18 +29,32 @@ IIS Express for local testing; keep the two in step.
   `site-footer` comments. The copies are identical, so to change the menu or footer, search
   and replace across `www/`. This keeps every page complete as raw HTML (crawlers see the real
   text and links) with no build step.
-- **Settings:** `www/js/config.js` holds everything you might change: back end addresses,
-  app address, GA4 measurement ID, and `USE_MOCK_DATA`.
-- **Data:** `www/js/data.js` calls the back end, or returns the sample tournaments while
-  `USE_MOCK_DATA` is `true`. It reads only safe fields and never shows player names.
-- **Tournament page:** `www/js/tournament.js` reads the number from the address, fills the
-  page with `textContent` only, and sets the title, description and canonical tag. Unknown
-  and non-chess tournaments show the same "not found" message and get `noindex`.
+- **Scripts:** ES modules, no build step. Each page loads one script from `www/js/pages/`,
+  which imports the shared classes it needs and starts them:
+
+  | Page | Script | Starts |
+  |---|---|---|
+  | `index.html` | `pages/home.js` | analytics, tournament list (first 3) |
+  | `tournaments/index.html` | `pages/tournaments.js` | analytics, tournament list |
+  | `tournament.html` | `pages/tournament.js` | analytics, and its own classes: `TournamentPage` reads the number from the address and fills the splash page with `textContent` only (unknown and non-chess tournaments show "not found" with `noindex`); `SafeHtml` rebuilds the organizer's FAQ and sign-up HTML from plain tags; `PageHead` sets the description, robots, canonical and structured data |
+  | `help/`, `host/`, `contact/`, `pricing/`, `privacy/`, `terms/`, `refunds/`, `404.html` | `pages/static.js` (shared) | analytics |
+
+  Each page that shows tournament data has its own script, so it can grow on its own. The
+  plain content pages share `pages/static.js`; give a page its own script once it shows
+  data. A class used by only one page lives in that page's script. The shared ones, in
+  `www/js/`, one job each:
+
+  | File | What it does |
+  |---|---|
+  | `config.js` | Settings you might change: back end and app addresses, GA4 ID, `USE_MOCK_DATA` |
+  | `data.js` | `Tournament` (the safe tournament object), `TournamentApi` (back end calls, or sample tournaments while `USE_MOCK_DATA` is `true`), `Format` (dates and fees). Reads only safe fields and never shows player names |
+  | `tournament-list.js` | `TournamentList`: the list on the home and tournaments pages |
+  | `analytics.js` | `Analytics`: GA4, only when an ID is set |
 - **Hidden and password tournaments:** `hidden` = never listed; its page still opens by
-  direct link but gets `noindex`. `isPublic: true` = anyone can open the tournament in the
-  app, but an access code, if one is set, is still needed to register. `isPublic: false` =
-  the code is needed to open it at all. Both are listed and shown. The Access row on the
-  tournament page uses the app's rule: "Private" when an access code is set, else "Public".
+  direct link but gets `noindex`. Tournaments with an access code are listed and shown like
+  any other; the Access row uses the app's rule: "Private" when an access code is set, else
+  "Public". (In the app, `isPublic: true` means anyone can open the tournament, but the
+  access code is still needed to register; `isPublic: false` needs the code to open it.)
 - **Look:** `www/css/site.css`. Ionic/Material style (same buttons, list rows and badges as the
   app), header bar in the same blue as the buttons (`#3880ff`).
 

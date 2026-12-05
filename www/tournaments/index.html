@@ -27,10 +27,7 @@
 <meta name="twitter:title" content="Chess Tournaments: Upcoming Events | Chess JD">
 <meta name="twitter:description" content="Find a chess tournament and register to play. Live, in-person chess tournaments run by schools and clubs on Chess JD.">
 <meta name="twitter:image" content="https://chessjd.com/images/share.jpg">
-<script src="/js/config.js" defer></script>
-<script src="/js/site.js" defer></script>
-<script src="/js/data.js" defer></script>
-<script src="/js/list.js" defer></script>
+<script type="module" src="/js/pages/tournaments.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -47,7 +44,9 @@
 <main id="main">
   <div class="wrap">
     <h1>Chess Tournaments</h1>
-    <p>Find a chess tournament and register to play. Chess tournaments are live, in-person events. Read the FAQ for each tournament's rules, since each host may have different rules.</p>
+    <div class="box intro-card">
+      <p>Find a chess tournament and register to play. Chess tournaments are live, in-person events. Read the FAQ for each tournament's rules, since each host may have different rules.</p>
+    </div>
     <div data-tournament-list>
       <p class="list-status"><span class="spinner" aria-hidden="true"></span>Loading tournaments&hellip;</p>
       <noscript><p class="list-status">Turn on JavaScript to see upcoming tournaments.</p></noscript>

@@ -1,5 +1,5 @@
 /* Chess JD site settings. Change these values here only. */
-window.CHESSJD_CONFIG = {
+export const config = {
   // false = live tournaments from the back end (the same one app.chessjd.com uses).
   // true = the sample tournaments in js/data.js, for working on the site offline.
   // The back end CORS policy allows https://chessjd.com only, so the live calls
