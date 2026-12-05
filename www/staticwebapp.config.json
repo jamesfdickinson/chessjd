@@ -1,0 +1,15 @@
+{
+  "routes": [
+    { "route": "/t/*", "rewrite": "/tournament.html" },
+    { "route": "/images/*", "headers": { "Cache-Control": "public, max-age=604800" } }
+  ],
+  "responseOverrides": {
+    "404": { "rewrite": "/404.html" }
+  },
+  "globalHeaders": {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "X-Frame-Options": "SAMEORIGIN",
+    "Cache-Control": "public, max-age=300"
+  }
+}

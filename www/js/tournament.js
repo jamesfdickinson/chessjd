@@ -1,4 +1,5 @@
-/* Tournament splash page. /8541 is served by tournament.html (see web.config).
+/* Tournament splash page. /t/8541 is served by tournament.html (the /t/* route in
+   staticwebapp.config.json). /t/8541/anything goes to the app.
    All organizer text is inserted with textContent. Player names are never shown.
    Needs config.js and data.js. */
 (function () {
@@ -41,10 +42,67 @@
     show("t-notfound");
   }
 
-  function setRow(id, value) {
+  function setRow(id, value, href) {
     var row = $(id);
+    var cell = row.querySelector("td");
     row.hidden = !value;
-    row.querySelector("dd").textContent = value || "";
+    cell.textContent = "";
+    if (value && href) {
+      var a = document.createElement("a");
+      a.href = href;
+      a.textContent = value;
+      cell.appendChild(a);
+    } else {
+      cell.textContent = value || "";
+    }
+  }
+
+  // Same as the app: the visitor's own time zone, e.g. "Dec 12, 2026, 8:30 AM".
+  function appDate(date) {
+    if (!date) return "";
+    return date.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+  }
+
+  /* The FAQ and sign-up text are HTML written by the organizer. They are never put on the
+     page as-is: the HTML is parsed off-page and rebuilt from the plain tags below with no
+     attributes (links keep only a web or mail address). Scripts, styles, images, frames and
+     event handlers cannot get through. */
+  var KEEP = /^(P|BR|STRONG|B|EM|I|U|S|UL|OL|LI|H3|H4|H5|H6|BLOCKQUOTE|A|TABLE|THEAD|TBODY|TR|TD|TH|HR|SUB|SUP|PRE|CODE)$/;
+  var DROP = /^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|TEMPLATE|NOSCRIPT|SVG|MATH|FORM|INPUT|BUTTON|SELECT|TEXTAREA|HEAD|TITLE|LINK|META|AUDIO|VIDEO|IMG)$/;
+
+  function copySafe(from, to) {
+    Array.prototype.forEach.call(from.childNodes, function (node) {
+      if (node.nodeType === 3) {
+        to.appendChild(document.createTextNode(node.nodeValue));
+        return;
+      }
+      if (node.nodeType !== 1) return;
+      var tag = node.nodeName.toUpperCase();
+      if (DROP.test(tag)) return;
+      if (tag === "H1" || tag === "H2") tag = "H3"; // the page has its own h1
+      if (!KEEP.test(tag)) {
+        copySafe(node, to); // unknown tag: keep its text, lose the tag
+        return;
+      }
+      var el = document.createElement(tag);
+      if (tag === "A") {
+        var href = (node.getAttribute("href") || "").trim();
+        if (/^(https?:\/\/|mailto:)/i.test(href)) {
+          el.setAttribute("href", href);
+          el.setAttribute("rel", "nofollow noopener");
+        }
+      }
+      copySafe(node, el);
+      to.appendChild(el);
+    });
+  }
+
+  function setSection(id, html) {
+    var section = $(id);
+    var box = section.querySelector(".content");
+    box.replaceChildren();
+    if (html) copySafe(new DOMParser().parseFromString(html, "text/html").body, box);
+    section.hidden = !box.textContent.trim();
   }
 
   function structuredData(t, url) {
@@ -73,8 +131,7 @@
   }
 
   function render(t) {
-    var url = SITE + "/" + t.id;
-    var when = api.formatDate(t.start, t.timeZone, true);
+    var url = SITE + "/t/" + t.id;
 
     document.title = t.name + " | Chess JD";
     setMeta("description", [
@@ -87,59 +144,51 @@
     if (t.listed) {
       setCanonical(url);
     } else {
-      setMeta("robots", "noindex"); // private or hidden: reachable by link, never indexed
+      setMeta("robots", "noindex"); // hidden: reachable by link, never indexed
     }
 
     $("t-name").textContent = t.name;
-    setRow("t-when", when);
+    // Same rows and wording as the app's overview. Location and a paid entry fee are
+    // extra rows, shown only when there is something to show.
+    setRow("t-when", appDate(t.start));
     setRow("t-where", t.location);
-    setRow("t-fee", api.formatFee(t.fee));
-    setRow("t-organizer", t.organizer);
-    setRow("t-format", t.format);
+    setRow("t-organizer", t.organizer, t.organizer ? api.appUrl("Host/" + encodeURIComponent(t.organizer)) : "");
+    setRow("t-rounds", t.rounds ? String(t.rounds) : "");
+    setRow("t-fee", t.fee && t.fee.amount > 0 ? api.formatFee(t.fee) : "");
 
     var details = $("t-about");
     details.textContent = t.details;
     details.hidden = !t.details;
 
-    var banner = $("t-banner");
-    var button = $("t-register");
-    button.href = api.appUrl(String(t.id));
-    banner.hidden = true;
-    banner.className = "status-banner";
+    // Same as the app's overview page: one "Enter" button, whatever the state.
+    $("t-enter").href = api.appUrl(String(t.id));
 
-    if (t.phase === "finished") {
-      banner.hidden = false;
-      banner.classList.add("finished");
-      banner.textContent = "This tournament has finished.";
-      button.textContent = "See results";
-    } else if (t.phase === "live") {
-      banner.hidden = false;
-      banner.classList.add("live");
-      banner.textContent = "This tournament is under way.";
-      button.textContent = "Follow live";
-    } else if (t.registrationOpen) {
-      button.textContent = "Register";
-    } else {
-      banner.hidden = false;
-      banner.classList.add("live");
-      banner.textContent = "Registration is not open yet.";
-      button.textContent = "View tournament";
-    }
+    // Same rule as the app: an access code set means "Private".
+    setRow("t-access", t.needsPassword ? "Private" : "Public");
+    setRow("t-status", t.state);
+    setSection("t-faq", t.faqHtml);
+    setSection("t-signup", t.signUpHtml);
 
     if (t.listed) structuredData(t, url);
     show("t-details");
   }
 
   function load() {
-    var match = /^\/(\d{1,9})\/?$/.exec(location.pathname);
+    // /t/8541/anything: the same path in the app (the app has no /t/ prefix).
+    var deep = /^\/t\/(\d{1,9})\/(.+)$/.exec(location.pathname);
+    if (deep) {
+      setMeta("robots", "noindex");
+      location.replace(api.appUrl(deep[1] + "/" + deep[2]) + location.search + location.hash);
+      return;
+    }
+    var match = /^\/t\/(\d{1,9})\/?$/.exec(location.pathname);
     if (!match) {
       notFound();
       return;
     }
     var id = parseInt(match[1], 10);
-    var code = new URLSearchParams(location.search).get("code") || "";
     show("t-loading");
-    api.getTournament(id, code).then(function (result) {
+    api.getTournament(id).then(function (result) {
       if (result.status === "ok") render(result.tournament);
       else if (result.status === "notfound") notFound();
       else show("t-error");

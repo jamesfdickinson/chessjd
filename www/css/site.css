@@ -228,7 +228,7 @@ main {
   margin-bottom: 4px;
 }
 
-/* Points with an icon on the left (home and organizers pages). */
+/* Points with an icon on the left (home and host pages). */
 .points-icons li {
   display: flex;
   align-items: center;
@@ -250,7 +250,7 @@ main {
   stroke-linejoin: round;
 }
 
-/* Space above a section heading opened from a link (e.g. /overview/#pairings). */
+/* Space above a section heading opened from a link (e.g. /host/#pairings). */
 h2[id] {
   scroll-margin-top: 16px;
 }
@@ -387,34 +387,79 @@ h2[id] {
 
 /* ---------- Tournament page ---------- */
 
-.details {
-  margin: 10px -20px 20px;
+/* Same layout as the app's Tournament Overview page: everything centered. */
+.overview {
+  text-align: center;
 }
 
-.details > div {
-  padding: 10px 20px;
-  border-bottom: 1px solid var(--line);
+.overview .kind {
+  margin: 16px 0;
 }
 
-.details dt {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 20px;
+/* Label / value table, centered as a block, text left-aligned inside. */
+.facts {
+  margin: 0 auto;
+  border-collapse: collapse;
+  text-align: left;
 }
 
-.details dd {
-  margin: 0;
+.facts th,
+.facts td {
+  padding: 4px 0;
+  vertical-align: top;
 }
 
-.status-banner {
-  background: var(--box);
-  border-radius: 4px;
-  padding: 8px 12px;
-  font-weight: 500;
+.facts th {
+  font-weight: 400;
+  padding-right: 20px;
+  white-space: nowrap;
+}
+
+/* Main call to action, sized like the app's large Enter button. */
+.button.enter {
+  display: inline-flex;
+  width: auto;
+  min-width: 114px;
+  min-height: 56px;
+  margin-top: 20px;
+  padding: 0 1.2em;
+  font-size: 20px;
+}
+
+.rook {
+  display: block;
+  width: 200px;
+  max-width: 60%;
+  height: auto;
+  margin: 8px auto 0;
 }
 
 .about {
   white-space: pre-line;
+  text-align: left;
+}
+
+/* FAQ and sign-up details (organizer text): centered bold toggles as in the app;
+   the text inside reads left-aligned. */
+.more summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 8px 0;
+}
+
+.more .content {
+  overflow-wrap: anywhere;
+  padding-bottom: 12px;
+  text-align: left;
+}
+
+.more-link {
+  margin-top: 24px;
+}
+
+.more .content table {
+  display: block;
+  overflow-x: auto;
 }
 
 .spinner {

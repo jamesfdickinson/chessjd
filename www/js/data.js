@@ -2,10 +2,16 @@
    Needs js/config.js loaded first.
 
    Only these back end fields are ever read: id, name, details, type, isPublic,
-   hidden, accessCodeBasic (private check only, never shown), startDateTime,
-   hostName, price, rounds, pairing, state, allowRegistration.
-   Everything else in the response (emails, other access codes, players, FAQ HTML)
-   is ignored. Player names are never shown. */
+   hidden, startDateTime, hostName, price, rounds, pairing, state, allowRegistration,
+   faqContent, signUpText, and accessCodeBasic (only whether one is set, never its value).
+   Everything else in the response (emails, access codes, players) is ignored.
+   Player names are never shown.
+
+   hidden = true: never listed; the page still opens by direct link but is not indexed.
+   isPublic = true: anyone can open the tournament in the app. If a basic access code is
+   set, it is still needed to register.
+   isPublic = false: the code is needed to open the tournament in the app at all.
+   Both kinds are listed and shown here; the Access row says which applies. */
 (function () {
   "use strict";
 
@@ -55,7 +61,7 @@
       rounds: 6, pairing: "Swiss", state: "setup", allowRegistration: false
     },
     {
-      // Finished: shown at /8400 but not in the list.
+      // Finished: shown at /t/8400 but not in the list.
       id: 8400, name: "Fall Kickoff Swiss", type: "Chess", isPublic: true, hidden: false,
       details: "",
       startDateTime: daysFromNow(-30, 16), timeZone: "America/Los_Angeles",
@@ -64,9 +70,9 @@
       rounds: 5, pairing: "Swiss", state: "end", allowRegistration: false
     },
     {
-      // Private: /8600 shows "not found"; /8600?code=knight shows it (never indexed).
+      // Hidden: not in the list; /t/8600 opens by direct link and is never indexed.
       id: 8600, name: "Room 12 Lunch Ladder", type: "Chess", isPublic: false, hidden: true,
-      accessCodeBasic: "knight", details: "",
+      details: "",
       startDateTime: daysFromNow(3, 19), location: "Room 12",
       price: 0, hostName: "Room 12 Chess Club", rounds: 4, pairing: "Swiss",
       state: "registration", allowRegistration: true
@@ -89,13 +95,6 @@
     if (start && start.getTime() < Date.now() - 36 * 3600 * 1000) return "finished";
     if (state === "play") return "live";
     return "upcoming";
-  }
-
-  // Private = isPublic false, or (the list endpoint leaves isPublic null) an access code is set.
-  function isPrivate(raw) {
-    if (raw.isPublic === false) return true;
-    if (raw.isPublic === true) return false;
-    return !!text(raw.accessCodeBasic);
   }
 
   function formatOf(raw) {
@@ -124,21 +123,21 @@
       fee: isFinite(price) && price >= 0 ? { amount: price, currency: text(raw.currency) || "USD" } : null,
       organizer: text(raw.hostName),
       format: formatOf(raw),
+      rounds: Number(raw.rounds) > 0 ? Number(raw.rounds) : 0,
+      state: state,                      // raw back end state, shown as-is like the app
       phase: phaseOf(raw, start),
       registrationOpen: raw.allowRegistration === true && state !== "setup" && state !== "end",
-      listed: !isPrivate(raw) && raw.hidden !== true
+      // Same rule as the app's "Access: Private": a basic access code is set. Only the
+      // yes/no is kept; the code itself never leaves this function.
+      needsPassword: !!text(raw.accessCodeBasic),
+      faqHtml: text(raw.faqContent),     // organizer HTML: tournament.js rebuilds it safely
+      signUpHtml: text(raw.signUpText),  // same
+      listed: raw.hidden !== true
     };
   }
 
   function isChess(raw) {
     return raw && String(raw.type || "").toLowerCase() === "chess";
-  }
-
-  // Private tournaments need the basic access code, same rule as the app.
-  function canView(raw, code) {
-    if (!isPrivate(raw)) return true;
-    var expected = text(raw.accessCodeBasic);
-    return !!expected && text(code) === expected;
   }
 
   function upcomingSorted(list) {
@@ -168,20 +167,19 @@
     return fetchJson(config.TOURNAMENT_URL.replace("{id}", encodeURIComponent(id)));
   }
 
-  // The current list endpoint leaves isPublic null and blanks the access code, so it cannot
-  // tell public from private. Until a public list endpoint exists, each candidate is checked
-  // against its own record and private ones are dropped.
-  // TODO back end: return only public tournaments from the list, then remove this step.
+  // The list endpoint blanks some fields (allowRegistration is always false, isPublic null),
+  // so each candidate's own record is loaded to get the real values.
+  // TODO back end: return the real values from the list, then remove this step.
   var MAX_LIST_CHECKS = 25;
 
-  function keepPublic(list) {
+  function fullRecords(list) {
     var candidates = list.filter(function (raw) {
       return isChess(raw) && raw.hidden !== true && normalize(raw).phase !== "finished";
     }).slice(0, MAX_LIST_CHECKS);
     return Promise.all(candidates.map(function (raw) {
       return fetchTournamentRaw(raw.id).catch(function () { return null; });
     })).then(function (records) {
-      return records.filter(function (r) { return r && isChess(r) && !isPrivate(r) && r.hidden !== true; });
+      return records.filter(function (r) { return r && isChess(r) && r.hidden !== true; });
     });
   }
 
@@ -190,7 +188,7 @@
     var source = config.USE_MOCK_DATA
       ? delay(250).then(function () { return MOCK_TOURNAMENTS; })
       : fetchJson(config.TOURNAMENT_LIST_URL).then(function (data) {
-          return keepPublic(Array.isArray(data) ? data : []);
+          return fullRecords(Array.isArray(data) ? data : []);
         });
     return source.then(function (data) {
       var list = Array.isArray(data) ? data : [];
@@ -199,15 +197,15 @@
   }
 
   // Resolves to { status: "ok", tournament } | { status: "notfound" } | { status: "error" }.
-  // Unknown, non-chess and private-without-code tournaments all give "notfound" on purpose.
-  function getTournament(id, code) {
+  // Unknown and non-chess tournaments both give "notfound" on purpose.
+  function getTournament(id) {
     var source = config.USE_MOCK_DATA
       ? delay(250).then(function () {
           return MOCK_TOURNAMENTS.filter(function (t) { return t.id === id; })[0] || null;
         })
       : fetchTournamentRaw(id);
     return source.then(function (raw) {
-      if (!raw || !isChess(raw) || Number(raw.id) !== id || !canView(raw, code)) {
+      if (!raw || !isChess(raw) || Number(raw.id) !== id) {
         return { status: "notfound" };
       }
       return { status: "ok", tournament: normalize(raw) };

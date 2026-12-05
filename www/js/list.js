@@ -30,7 +30,7 @@
   function entry(t) {
     var li = document.createElement("li");
     var a = document.createElement("a");
-    a.href = "/" + t.id;
+    a.href = "/t/" + t.id;
 
     var img = document.createElement("img");
     img.className = "thumb";

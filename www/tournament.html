@@ -61,21 +61,27 @@
       <p><button type="button" id="t-retry" class="button">Try again</button></p>
     </div>
 
-    <article id="t-details" hidden>
+    <!-- Same layout as the app's Tournament Overview page. -->
+    <article id="t-details" class="overview" hidden>
       <h1 id="t-name"></h1>
-      <p id="t-banner" class="status-banner" hidden></p>
-      <dl class="details">
-        <div id="t-when"><dt>When</dt><dd></dd></div>
-        <div id="t-where"><dt>Where</dt><dd></dd></div>
-        <div id="t-fee"><dt>Entry fee</dt><dd></dd></div>
-        <div id="t-organizer"><dt>Organizer</dt><dd></dd></div>
-        <div id="t-format"><dt>Format</dt><dd></dd></div>
-      </dl>
+      <p class="kind">Chess Tournament</p>
+      <table class="facts">
+        <tbody>
+          <tr id="t-when"><th scope="row">Start Date</th><td></td></tr>
+          <tr id="t-where"><th scope="row">Location</th><td></td></tr>
+          <tr id="t-organizer"><th scope="row">Host</th><td></td></tr>
+          <tr id="t-rounds"><th scope="row">Rounds</th><td></td></tr>
+          <tr id="t-fee"><th scope="row">Entry fee</th><td></td></tr>
+          <tr id="t-access"><th scope="row">Access</th><td></td></tr>
+          <tr id="t-status"><th scope="row">Status</th><td></td></tr>
+        </tbody>
+      </table>
+      <p><a id="t-enter" class="button enter" href="https://app.chessjd.com/">Enter</a></p>
+      <p><img class="rook" src="/images/chess_rook_white.png" alt="" width="200" height="200"></p>
       <p id="t-about" class="about" hidden></p>
-      <div class="actions">
-        <a id="t-register" class="button" href="https://app.chessjd.com/">Register</a>
-        <a class="button" href="/tournaments/">All tournaments</a>
-      </div>
+      <details id="t-faq" class="more" hidden><summary>Read FAQ</summary><div class="content"></div></details>
+      <details id="t-signup" class="more" hidden><summary>Sign-up details</summary><div class="content"></div></details>
+      <p class="more-link"><a href="/tournaments/">More tournaments</a></p>
     </article>
   </div>
 </main>
@@ -87,7 +93,6 @@
       <li><a href="/contact/">Contact</a></li>
       <li><a href="/privacy/">Privacy</a></li>
       <li><a href="/terms/">Terms</a></li>
-      <li><a href="/refunds/">Refunds</a></li>
     </ul>
     <p>Chess JD, by JD Software LLC</p>
   </div>
